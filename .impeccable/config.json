@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "frontend/src/lib/utils/exportBonoPDF.ts"
+        ],
+        "createdAt": "2026-12-02T19:18:06.124Z",
+        "reason": "Agent: existing fixed-position printable voucher template uses Arial for body and overlaid fields; preserve established print typography during expiration-date correction."
+      }
+    ]
+  }
+}
