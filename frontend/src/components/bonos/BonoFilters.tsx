@@ -122,7 +122,7 @@ export default function BonoFilters({
           <label className="block text-xs font-medium text-gray-600 mb-1">Fecha de Expiración</label>
           <div className="flex items-center gap-2 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg">
             <span className="text-sm font-medium text-gray-700">{expira}</span>
-            <span className="text-xs text-gray-400">(+1 mes 15 días)</span>
+            <span className="text-xs text-gray-400">(mayo del año siguiente)</span>
           </div>
         </div>
 

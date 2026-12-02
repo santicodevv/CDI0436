@@ -4,15 +4,9 @@ import { bonoTemplates, type TipoBono } from './bonoTemplates';
  * Utility functions for bond (bono) generation and printing.
  */
 
-export function calcularFechaExpiracion(): string {
-  const now = new Date();
-  const exp = new Date(now);
-  exp.setMonth(exp.getMonth() + 1);
-  exp.setDate(exp.getDate() + 15);
-  const d = exp.getDate().toString().padStart(2, '0');
-  const m = (exp.getMonth() + 1).toString().padStart(2, '0');
-  const y = exp.getFullYear();
-  return `${d}/${m}/${y}`;
+export function calcularFechaExpiracion(fechaEmision: Date = new Date()): string {
+  // Los regalos de Navidad son válidos hasta el final de mayo del año siguiente.
+  return `31/05/${fechaEmision.getFullYear() + 1}`;
 }
 
 export function formatMonto(val: string): string {
