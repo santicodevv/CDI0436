@@ -128,7 +128,7 @@ export default function BonosPage() {
       setError('No hay bonos para imprimir. Carga un archivo Excel primero.');
       return;
     }
-    imprimirBonos(rows, mes, expira);
+    imprimirBonos(rows, mes, expira, 'navidad');
   };
 
   return (
@@ -174,6 +174,7 @@ export default function BonosPage() {
             {/* Right Panel: Table + Preview */}
             <div className="lg:col-span-2 space-y-4">
               <BonoList
+                tipo="navidad"
                 rows={rows}
                 mes={mes}
                 expira={expira}

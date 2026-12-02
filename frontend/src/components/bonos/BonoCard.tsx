@@ -1,17 +1,19 @@
 'use client';
 
 import type { BondCardProps } from '@/lib/types';
+import { bonoTemplates, type TipoBono } from '@/lib/utils/bonoTemplates';
 import { formatMonto } from '@/lib/utils/exportBonoPDF';
 
-export default function BonoCard({ row, mes, expira }: BondCardProps) {
+export default function BonoCard({ row, mes, expira, tipo = 'regalo' }: BondCardProps & { tipo?: TipoBono }) {
+  const plantilla = bonoTemplates[tipo];
   return (
     <div
       className="bond-card"
       style={{
         position: 'relative',
         width: '100%',
-        aspectRatio: '2000/971',
-        backgroundImage: 'url(/bond_template.png)',
+        aspectRatio: plantilla.aspectRatio,
+        backgroundImage: `url(${plantilla.imagen})`,
         backgroundSize: '100% 100%',
         backgroundRepeat: 'no-repeat',
         overflow: 'hidden',
@@ -19,7 +21,7 @@ export default function BonoCard({ row, mes, expira }: BondCardProps) {
     >
       {/* Mes */}
       <div style={{
-        position: 'absolute', top: '37.3%', left: '44.5%',
+        position: 'absolute', ...plantilla.mes,
         fontSize: 'clamp(7px, 1.4vw, 15px)', fontWeight: '400', color: '#1a1a1a', whiteSpace: 'nowrap',
       }}>
         {mes}
@@ -27,7 +29,7 @@ export default function BonoCard({ row, mes, expira }: BondCardProps) {
 
       {/* Padre */}
       <div style={{
-        position: 'absolute', top: '46.3%', left: '32%',
+        position: 'absolute', ...plantilla.padre,
         fontSize: 'clamp(6px, 1.2vw, 13px)', fontWeight: '400', color: '#1a1a1a',
         maxWidth: '28%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
       }}>
@@ -36,7 +38,7 @@ export default function BonoCard({ row, mes, expira }: BondCardProps) {
 
       {/* Cédula */}
       <div style={{
-        position: 'absolute', top: '46.3%', left: '76%',
+        position: 'absolute', ...plantilla.cedula,
         fontSize: 'clamp(6px, 1.2vw, 13px)', fontWeight: '400', color: '#1a1a1a',
         maxWidth: '18%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
       }}>
@@ -45,7 +47,7 @@ export default function BonoCard({ row, mes, expira }: BondCardProps) {
 
       {/* Beneficiario */}
       <div style={{
-        position: 'absolute', top: '55.2%', left: '37%',
+        position: 'absolute', ...plantilla.beneficiario,
         fontSize: 'clamp(6px, 1.2vw, 13px)', fontWeight: '400', color: '#1a1a1a',
         maxWidth: '26%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
       }}>
@@ -54,7 +56,7 @@ export default function BonoCard({ row, mes, expira }: BondCardProps) {
 
       {/* Código */}
       <div style={{
-        position: 'absolute', top: '55.2%', left: '76%',
+        position: 'absolute', ...plantilla.codigo,
         fontSize: 'clamp(6px, 1.2vw, 13px)', fontWeight: '400', color: '#1a1a1a', whiteSpace: 'nowrap',
       }}>
         {row.codigo}
@@ -62,7 +64,7 @@ export default function BonoCard({ row, mes, expira }: BondCardProps) {
 
       {/* Monto */}
       <div style={{
-        position: 'absolute', top: '64.5%', left: '25%',
+        position: 'absolute', ...plantilla.monto,
         fontSize: 'clamp(7px, 1.4vw, 15px)', fontWeight: '400', color: '#1a1a1a', whiteSpace: 'nowrap',
       }}>
         {formatMonto(row.monto)}
@@ -70,7 +72,7 @@ export default function BonoCard({ row, mes, expira }: BondCardProps) {
 
       {/* Expira */}
       <div style={{
-        position: 'absolute', top: '80%', left: '66%',
+        position: 'absolute', ...plantilla.expira,
         fontSize: 'clamp(6px, 1.2vw, 13px)', fontWeight: '400', color: 'red', whiteSpace: 'nowrap',
       }}>
         {expira}
