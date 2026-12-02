@@ -1,3 +1,5 @@
+import { bonoTemplates, type TipoBono } from './bonoTemplates';
+
 /**
  * Utility functions for bond (bono) generation and printing.
  */
@@ -35,9 +37,10 @@ interface PrintBonoRow {
   monto: string;
 }
 
-export function imprimirBonos(rows: PrintBonoRow[], mes: string, expira: string): boolean {
+export function imprimirBonos(rows: PrintBonoRow[], mes: string, expira: string, tipo: TipoBono = 'regalo'): boolean {
   if (rows.length === 0) return false;
 
+  const plantilla = bonoTemplates[tipo];
   const totalPagesCount = Math.ceil(rows.length / 2);
   const bondPages = Array.from({ length: totalPagesCount }, (_, pageIdx) => {
     const pageRows = rows.slice(pageIdx * 2, pageIdx * 2 + 2);
@@ -45,14 +48,14 @@ export function imprimirBonos(rows: PrintBonoRow[], mes: string, expira: string)
       <div class="print-page">
         ${pageRows.map((row) => `
           <div class="print-bond">
-            <img src="${window.location.origin}/bond_template.png" alt="bono" />
-            <span class="pf" style="top:35%;left:44.5%;font-size:13pt">${escapeHtml(mes)}</span>
-            <span class="pf" style="top:46.3%;left:32%;font-size:11pt;max-width:27%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block">${escapeHtml(row.padre)}</span>
-            <span class="pf" style="top:46.3%;left:76%;font-size:11pt;max-width:18%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block">${escapeHtml(row.cedula)}</span>
-            <span class="pf" style="top:55.2%;left:37%;font-size:11pt;max-width:26%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block">${escapeHtml(row.beneficiario)}</span>
-            <span class="pf" style="top:55.2%;left:76%;font-size:11pt">${escapeHtml(row.codigo)}</span>
-            <span class="pf" style="top:64.5%;left:25%;font-size:13pt;color:#1a1a1a">${escapeHtml(formatMonto(row.monto))}</span>
-            <span class="pf" style="top:80%;left:66%;font-size:11pt;color:red">${escapeHtml(expira)}</span>
+            <img src="${window.location.origin}${plantilla.imagen}" alt="bono" />
+            <span class="pf" style="top:${plantilla.mesImpresion.top};left:${plantilla.mesImpresion.left};font-size:13pt">${escapeHtml(mes)}</span>
+            <span class="pf" style="top:${plantilla.padre.top};left:${plantilla.padre.left};font-size:11pt;max-width:27%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block">${escapeHtml(row.padre)}</span>
+            <span class="pf" style="top:${plantilla.cedula.top};left:${plantilla.cedula.left};font-size:11pt;max-width:18%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block">${escapeHtml(row.cedula)}</span>
+            <span class="pf" style="top:${plantilla.beneficiario.top};left:${plantilla.beneficiario.left};font-size:11pt;max-width:26%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block">${escapeHtml(row.beneficiario)}</span>
+            <span class="pf" style="top:${plantilla.codigo.top};left:${plantilla.codigo.left};font-size:11pt">${escapeHtml(row.codigo)}</span>
+            <span class="pf" style="top:${plantilla.monto.top};left:${plantilla.monto.left};font-size:13pt;color:#1a1a1a">${escapeHtml(formatMonto(row.monto))}</span>
+            <span class="pf" style="top:${plantilla.expira.top};left:${plantilla.expira.left};font-size:11pt;color:red">${escapeHtml(expira)}</span>
           </div>
         `).join('')}
       </div>

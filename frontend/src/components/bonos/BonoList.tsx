@@ -5,8 +5,10 @@ import { Trash2, Gift } from 'lucide-react';
 import BonoCard from '@/components/bonos/BonoCard';
 import { formatMonto } from '@/lib/utils/exportBonoPDF';
 import type { BeneficiarioRow } from '@/lib/types';
+import type { TipoBono } from '@/lib/utils/bonoTemplates';
 
 interface BonoListProps {
+  tipo?: TipoBono;
   rows: BeneficiarioRow[];
   mes: string;
   expira: string;
@@ -17,6 +19,7 @@ interface BonoListProps {
 }
 
 export default function BonoList({
+  tipo = 'regalo',
   rows,
   mes,
   expira,
@@ -168,7 +171,7 @@ export default function BonoList({
           <div className="grid grid-cols-1 gap-4">
             {rows.map((row) => (
               <div key={row.id} className="rounded-lg overflow-hidden shadow border border-gray-100">
-                <BonoCard row={row} mes={mes} expira={expira} />
+                <BonoCard row={row} mes={mes} expira={expira} tipo={tipo} />
               </div>
             ))}
           </div>
